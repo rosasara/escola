@@ -1,0 +1,101 @@
+/*
+global
+*/
+@import "compass/css3";
+
+.loader-wrapper {
+  background: #799d4b;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.loader-bee {
+  position: absolute;
+  margin: auto;
+  height: 60px;
+  width: 60px;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+svg {
+  animation: spin 1.5s infinite linear;
+  -webkit-animation: spin 1.5s infinite linear;
+  -moz-animation: spin 1.5s infinite linear;
+}
+
+@keyframes spin {
+  from {
+    -webkit-transform: rotate(360deg);
+  }
+
+  to {
+    -webkit-transform: rotate(0deg);
+  }
+}
+
+@-webkit-keyframes spin {
+  from {
+    -webkit-transform: rotate(360deg);
+  }
+
+  to {
+    -webkit-transform: rotate(0deg);
+  }
+}
+
+@keyframes infinite-spinning {
+  from {
+    -moz-transform: rotate(0deg);
+  }
+
+  to {
+    -moz-transform: rotate(360deg);
+  }
+}
+
+.bee-icon,
+.circle {
+  fill: #ffffff;
+}
+
+
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-sizing: border-box;
+}
+
+*:focus {
+  outline: none;
+}
+
+body {
+  background-color: rgb(30, 60, 0);
+  overflow: hidden;
+  scroll-snap-align: start;
+  width: 100%;
+  height: 50vh;
+  text-align: center;
+}
+
+canvas {
+
+}
+
+.title {
+  text-align: center;
+}
+
+.entrada {
+  height: 30vh;
+}

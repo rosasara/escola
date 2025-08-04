@@ -1,0 +1,45 @@
+* {
+    box-sizing: border-box;
+  }
+
+.header{
+    display: flex;
+    size: 15px;
+    background-color: black;
+  }
+  .title{
+    text-align: center;
+    size: 30px;
+    color: rgb(59, 99, 19);
+  }
+.color{
+    background-color: rgb(162, 162, 162);
+}
+.imagens {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    max-width: 1400px;
+    border-color: rgb(162, 162, 162);
+  }
+  
+  .imagens img {
+    width: 100%;
+    max-width: 350px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+  }
+  
+  .imagens::after {
+    content: "";
+    width: 350px;
+  }
+  .imagens a:hover { 
+    background: url('botao_hover.gif');
+    transform: scale(1.2)
+                   }
+  

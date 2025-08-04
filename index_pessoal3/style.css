@@ -1,0 +1,85 @@
+html {
+    min-height: 100%;
+    background-image: url(fundo.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    .sixtyfour-<uniquifier> {
+        font-family: "Sixtyfour", sans-serif;
+        font-optical-sizing: auto;
+        font-weight: 400;
+        font-style: normal;
+        font-variation-settings:
+          "BLED" 93,
+          "SCAN" -33;
+      
+        }}
+ /* {
+    box-sizing: border-box;
+}*/
+img{
+    width:auto;
+    height: auto;
+}
+nav {
+    width: 90vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .fundo{
+        background-color:#d7fef0ca;
+        border-radius: 40px;
+        padding: 450px;
+        width:fit-content;
+        
+    }
+}
+
+/* 
+body {
+    margin: 0;
+    font-family: sans-serif;
+}
+
+.header {
+    text-align: center;
+    text-transform: uppercase;
+    padding: 32px;
+    border-bottom: 4px solid;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+}
+h1{
+    color: #f2dfc3;
+    text-align: center;
+    font-style:italic ;
+    height: 20px;
+}
+hr{
+    height: 30px;
+    border: none;
+}
+.botao  {
+    left:50px;
+    margin:15px;
+    padding:0px;
+    list-style-type: none;
+    box-shadow:#14120E 10px;
+    transition: background-color 0.5s ease, color 0.5s ease, transform 0.5s ease;
+            }
+    
+    .botao a, .botao a:visited {  
+    font: bold 12px/24px arial, helvetica, sans-aerif;	
+    padding:0px;
+    text-decoration: none;
+    text-align:center;	
+    background:('botao_link.gif');	
+    width: 200px;  
+    height:24px;	
+    display:block;	
+        }
+    
+    .botao a:hover { 
+    background: url('botao_hover.gif');
+    transform: scale(1.2)
+                   }

@@ -1,0 +1,60 @@
+* {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    font-family: sans-serif;
+    background: #fceffa;
+  }
+  
+  .header {
+    text-align: center;
+    text-transform: uppercase;
+    padding: 32px;
+    background-color: #5f122b;
+    color: #ffebf3;
+    border-bottom: 4px solid #ff66e6;
+  }
+
+h1{
+    color: #500707;
+    text-align: center;
+}
+hr{
+    background-color: #f884db;
+    height: 10px;
+    border: none;
+}
+img{
+    border: 5px solid #ff77dd;
+}
+
+.gallery {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 10px;
+  }
+  
+  .gallery img {
+    width: 100%;
+    max-width: 350px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  
+  .gallery::after {
+    content: "";
+    width: 350px;
+  }
+  .gallery a:hover { 
+    background: url('botao_hover.gif');
+    transform: scale(1.5)
+                   }

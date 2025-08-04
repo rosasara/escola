@@ -1,0 +1,7 @@
+this.MsbDataStrings = {};
+this.MsbDataStrings.culture = "pt";
+this.MsbDataStrings.strings = {
+    "search-components-group.search.group.distributionList": "Lista de distribuição",
+    "search-components-group.search.group.privateGroup": "Grupo privado",
+    "search-components-group.search.group.publicGroup": "Grupo público"
+};

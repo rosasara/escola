@@ -1,0 +1,246 @@
+var xmlhttp = new XMLHttpRequest();
+var json    = "config.json";
+var config;
+
+function action(config){
+  // Access with localhost/?site=pib&partners=dd,ford
+  var lang  = getQueryVariable('lang');
+  var site    = getQueryVariable('site');
+  var sponsor = getQueryVariable('sponsors');
+  var partner = getQueryVariable('partners');
+
+  // Language content for copyright note (before siteName&links)
+  if (lang != null && config.langs[lang] != ""){
+    document.getElementById('contentCopyright').innerHTML = config.langs[lang].textCopyright;
+  }
+
+  // Displaying sites logos
+  if (site != null && config.sites[site] != undefined) {
+    if (config.sites[site].showOthers == undefined || config.sites[site].showOthers == true) {
+      for (x in config.sites){
+        // Thanks https://www.w3schools.com/js/js_json_objects.asp
+        if (config.sites[x] != config.sites[site]) {
+          // Only display public sites
+          if (config.sites[x].display == undefined || config.sites[x].display != false) {
+            var father          = document.getElementById('footerRowSites');
+            var divColumn       = document.createElement('div');
+            var divImg          = document.createElement('div');
+            var aImg            = document.createElement('a');
+            var ctdImg          = document.createElement('img');
+            divColumn.className = "col-lg-2 col-md-4 col-sm-6 col-xs-12 mb-4";
+            divImg.className    = "view overlay z-depth-1-half";
+            aImg.href           = config.sites[x].link;
+            aImg.title          = config.sites[x].name;
+            aImg.target         = "_blank";
+            ctdImg.className    = "img-fluid";
+            ctdImg.src          = "/images/" + config.sites[x].logo;
+            ctdImg.alt          = config.sites[x].name;
+
+            aImg.appendChild(ctdImg);
+            divImg.appendChild(aImg);
+            divColumn.appendChild(divImg);
+            father.appendChild(divColumn);
+          }
+        }
+      }
+    }
+    else {
+      var elem = document.getElementById('footerRowSites');
+      elem.parentNode.removeChild(elem);
+    }
+  }
+
+  var aFacebook  = document.getElementById('iconFacebook');
+  var aTwitter   = document.getElementById('iconTwitter');
+  var aCopyright = document.getElementById('linkCopyright');
+
+  if (site != null && config.sites[site] != undefined) {
+    // className+siteName&links
+    divFooter.className    = "page-footer font-small mdb-color lighten-3 pt-4 " + config.sites[site].className;
+    aCopyright.textContent = config.sites[site].name + " - " + config.sites[site].link;
+    aCopyright.href        = config.sites[site].link;
+    aCopyright.target      = '_blank';
+
+    // Add className into body
+    document.body.className = config.sites[site].className;
+
+    if (config.sites[site].linkFacebook != ""){
+      aFacebook.href = config.sites[site].linkFacebook;
+    }
+    else if (config.sites[site].linkFacebook == ""){
+      aFacebook.href = config.default.linkFacebook;
+    }
+
+    if (config.sites[site].linkTwitter != ""){
+      aTwitter.href = config.sites[site].linkTwitter;
+    }
+    else if (config.sites[site].linkTwitter == ""){
+      aTwitter.href = config.default.linkTwitter;
+    }
+  }
+
+  if (site != null && config.sites[site] != undefined && config.sites[site].copyrightName != undefined && config.sites[site].copyrightName != ""){
+    var father   = document.getElementById('copyrightFather');
+    var children = document.getElementById('contentCopyright');
+    father.removeChild(children);
+
+    var aImg   = document.createElement('a');
+    var ctdImg = document.createElement('img');
+
+    aImg.href  = config.sites[site].copyrightLink;
+    aImg.title = config.sites[site].copyrightName;
+
+    // See https://medium.com/sedeo/how-to-fix-target-blank-a-security-and-performance-issue-in-web-pages-2118eba1ce2f
+    aImg.setAttribute('target', '_blank');
+    aImg.setAttribute('rel',    'noopener noreferrer');
+
+    ctdImg.src = "/images/" + config.sites[site].copyrightLogo;
+    ctdImg.alt = config.sites[site].copyrightName;
+
+    aImg.appendChild(ctdImg);
+    father.appendChild(aImg);
+  }
+  else if (site == null || config.sites[site] == undefined){
+    divFooter.className    = "page-footer font-small mdb-color lighten-3 pt-4 " + config.default.className;
+    aCopyright.textContent = config.default.name + " - " + config.default.link;
+    aCopyright.href        = config.default.link;
+    aFacebook.href         = config.default.linkFacebook;
+    aTwitter.href          = config.default.linkTwitter;
+  }
+
+  if (sponsor != null){
+    var sponsorArr      = sponsor.split(',');
+    var father          = document.getElementById('footerContainer');
+    var divRow          = document.createElement('div');
+    var divColumn       = document.createElement('div');
+    var texto           = document.createElement('h3');
+    texto.textContent   = "Apoio"; //row-3
+    divRow.className    = "row";
+    divRow.id           = "footerRow"
+    divColumn.className = "col-lg-2 col-md-4 col-sm-6 col-xs-12 mb-4";
+
+    divColumn.appendChild(texto);
+    divRow.appendChild(divColumn);
+    father.appendChild(divRow);
+
+    for (var i = 0; i < sponsorArr.length; i++){
+      // Thanks http://www.devfuria.com.br/javascript/dom-create-element/
+      function createSponsor(){
+        var divColumn       = document.createElement('div');
+        var divImg          = document.createElement('div');
+        var aImg            = document.createElement('a');
+        var ctdImg          = document.createElement('img');
+        divColumn.className = "col-lg-2 col-md-4 col-sm-6 col-xs-12 mb-4";
+        divImg.className    = "view overlay z-depth-1-half";
+        aImg.href           = config.sponsors[sponsorArr[i]].link;
+        aImg.title          = config.sponsors[sponsorArr[i]].name;
+        aImg.target         = "_blank";
+        ctdImg.className    = "img-fluid";
+        ctdImg.src          = "/images/" + config.sponsors[sponsorArr[i]].logo;
+        ctdImg.alt          = config.sponsors[sponsorArr[i]].name;
+
+        aImg.appendChild(ctdImg);
+        divImg.appendChild(aImg);
+        divColumn.appendChild(divImg);
+        divRow.appendChild(divColumn)
+        father.appendChild(divRow);
+      }
+
+      if (sponsorArr != null && config.sponsors[sponsorArr[i]] != ""){
+        createSponsor()
+      }
+    }
+  }
+
+  if (partner != null){
+    var partnerArr          = partner.split(',');
+    var contentRow1         = document.getElementById('contentRow1');
+    contentRow1.textContent = "Parceria";
+
+    for (var i = 0; i < partnerArr.length; i++){
+      function createPartner(){
+        var father    = document.getElementById('footerRowRealizacao');
+        var divColumn = document.createElement('div');
+        var divImg    = document.createElement('div');
+        var aImg      = document.createElement('a');
+        var ctdImg    = document.createElement('img');
+
+        divColumn.className = "col-lg-2 col-md-4 col-sm-6 col-xs-12 mb-4";
+        divImg.className    = "view overlay z-depth-1-half";
+        aImg.href           = config.partners[partnerArr[i]].link;
+
+        aImg.title       = config.partners[partnerArr[i]].name;
+        aImg.target      = "_blank";
+        ctdImg.className = "img-fluid";
+        ctdImg.src       = "/images/" + config.partners[partnerArr[i]].logo;
+        ctdImg.alt       = config.partners[partnerArr[i]].name;
+
+        aImg.appendChild(ctdImg);
+        divImg.appendChild(aImg);
+        divColumn.appendChild(divImg);
+        father.appendChild(divColumn);
+      }
+
+      if (partnerArr != null && config.partners[partnerArr[i]] != ""){
+        createPartner()
+      }
+    }
+  }
+
+  if (lang != null && config.langs[lang] != ""){ // language content for titles (after creating elements);
+    var contentRow1 = document.getElementById('contentRow1');
+
+    if (contentRow1 != undefined && contentRow1 != null) {
+      if (partner == null){
+        contentRow1.innerHTML = config.langs[lang].titleRow1;
+      }
+      else if (partner != null){
+        contentRow1.innerHTML = config.langs[lang].titleRow1v2;
+      }
+    }
+
+    var contentRow2 = document.getElementById('contentRow2');
+
+    if (contentRow2 != undefined && contentRow2 != null) {
+      contentRow2.innerHTML = config.langs[lang].titleRow2;
+    }
+
+    if (sponsor != null){
+      texto.textContent = config.langs[lang].titleRow3;
+    }
+  }
+}
+
+xmlhttp.onreadystatechange = function() {
+  if (this.readyState == 4 && this.status == 200) {
+    var jsonData = JSON.parse(this.responseText);
+    action(jsonData);
+  }
+}
+
+//Returns the query string from the current URL
+xmlhttp.open("GET", json, true);
+xmlhttp.send();
+
+function getQueryVariables() {
+  var search = window.location.search.replace(/\/+$/, "");
+  var query  = search.substring(1);
+  var vars   = query.split('&');
+
+  return vars;
+}
+
+// Thanks http://stackoverflow.com/questions/2090551/parse-query-string-in-javascript#2091331
+function getQueryVariable(variable) {
+  var vars = getQueryVariables();
+
+  for (var i = 0; i < vars.length; i++) {
+    var pair = vars[i].split('=');
+
+    if (decodeURIComponent(pair[0]) == variable) {
+      return decodeURIComponent(pair[1]);
+    }
+  }
+
+  return null;
+}

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section>
+    <button onclick="setLanguage('pt')">Português</button>
+    <button onclick="setLanguage('en')">English</button>
+    <script>
+    let lang = "pt";
+let pt = Array.from(document.getElementsByClassName("pt"));
+let en = Array.from(document.getElementsByClassName("en"));
+let sections = Array.from(document.getElementsByTagName("section"));
+ 
+ 
+function trocarLingua() {
+    switch (lang) {
+        case "pt":
+            console.log("pt");
+            lang = "en";
+            pt.forEach(element => {
+                element.style.display = "none";
+            });
+            en.forEach(element => {
+                element.style.display = "inline";
+            });
+            sections.forEach(element => {
+                if(element.className.endsWith(" p")){
+                    element.className = element.className.slice(0,-2);
+                    element.className += " e";
+                }
+            });
+            break;
+ 
+        case "en":
+            console.log("en");
+            lang = "pt";
+            en.forEach(element => {
+                element.style.display = "none";
+            });
+            pt.forEach(element => {
+                element.style.display = "inline";
+            });
+            sections.forEach(element => {
+                if(element.className.endsWith(" e")){
+                    element.className = element.className.slice(0,-2);
+                    element.className += " p";
+                }
+            });
+            break;
+    }
+}
+ 
+document.getElementById("bot").addEventListener("click", function () { trocarLingua() });
+ </script>
+<span class="pt">        <p>Sara Rosa </p>
+    <br>
+  <h2>Projeto<br />Jataí Verde</h2>
+  <div class="container">
+    <div class="card">
+      <div class="card-inner" style="--clr:  #eee5c4;">
+        <div class="box">
+          <div class="imgBox">
+            <img src="img/jataí.jpg" alt="abelha Jataí ">
+          </div>
+          <div class="icon">
+            <a class="iconBox"> <span class="material-symbols-outlined">  
+              1
+              </span></a>
+          </div>
+        </div>
+      </div>
+      <div class="content">
+        <h3>Introdução</h3>
+        <p>As abelhas Jataí são polinizadores essenciais para a vida no planeta.
+             Elas garantem a reprodução de diversas plantas, contribuindo para a biodiversidade e a produção de alimentos.</p>
+        <h6>Por que elas são importantes?</h6>
+        <p><h5>Polinização:</h5>Essencial para a reprodução de plantas, incluindo culturas agrícolas.</p>
+        <p><h5>Biodiversidade:</h5> Mantêm a diversidade de espécies em ecossistemas naturais.</p>
+        <p><h5>Segurança Alimentar:</h5>Contribuem para a produção de alimentos para humanos e animais.</p>
+        <p><h5>Sustentabilidade:</h5> A meliponicultura é uma atividade sustentável, sem uso de agrotóxicos.</p>
+        <h6>A tecnologia a serviço da conservação:</h6>
+        <p><h5>Monitoramento:</h5>Sensores e IoT para acompanhar a saúde das colmeias.</p>
+        <p><h5>Análise de dados:</h5>Softwares para entender o comportamento das abelhas.</p>
+        <p><h5>Drones:</h5>Imagens aéreas para pesquisa e conservação.</p>
+        <p><h5>Aplicativos:</h5> Ferramenta para meliponicultores e comunidade científica.</p>
+        <ul>
+          <li style="--clr-tag:#5F6F52;" class="branding">#AbelhasJataí</li>
+          <li style="--clr-tag:#A9B388;" class="packaging">#Polinização</li>
+          <li style="--clr-tag:#895D2B;" class="packaging">#Biodiversidade</li>
+          <li style="--clr-tag:#A3966A;" class="packaging">#Sustentabilidade</li>
+          <li style="--clr-tag:#90553C;" class="packaging">#TecnologiaParaoBem</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-inner" style="--clr:  #eee5c4;">
+        <div class="box">
+          <div class="imgBox">
+            <img src="img/jataí-amarela.jpg" alt="Tonic">
+          </div>
+          <div class="icon">
+            <a class="iconBox"> <span class="material-symbols-outlined">
+                2
+              </span></a>
+          </div>
+        </div>
+      </div>
+      <div class="content">
+        <h3></h3>
+        <p></p>
+        <ul>
+          <li style="--clr-tag:#dfc6b5;" class="branding"></li>
+          <li style="--clr-tag:#b3a162;" class="marketing"></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-inner" style="--clr:  #eee5c4;">
+        <div class="box">
+          <div class="imgBox">
+            <img src="img/comeia.jpg" alt="Shower Gel">
+          </div>
+          <div class="icon">
+            <a class="iconBox"> <span class="material-symbols-outlined">
+                3
+              </span></a>
+          </div>
+        </div>
+      </div>
+      <div class="content">
+        <h3>Tipos de autocuidado</h3>
+        <p></p>
+      </div>
+    </div>
+  </div></span><span class="en">        <p>Sara Rosa </p>
+    <br>
+  <h2>Projeto<br />Jataí Verde</h2>
+  <div class="container">
+    <div class="card">
+      <div class="card-inner" style="--clr:  #eee5c4;">
+        <div class="box">
+          <div class="imgBox">
+            <img src="img/jataí.jpg" alt="abelha Jataí ">
+          </div>
+          <div class="icon">
+            <a class="iconBox"> <span class="material-symbols-outlined">  
+              1
+              </span></a>
+          </div>
+        </div>
+      </div>
+      <div class="content">
+        <h3>Introdução</h3>
+        <p>As abelhas Jataí são polinizadores essenciais para a vida no planeta.
+             Elas garantem a reprodução de diversas plantas, contribuindo para a biodiversidade e a produção de alimentos.</p>
+        <h6>Por que elas são importantes?</h6>
+        <p><h5>Polinização:</h5>Essencial para a reprodução de plantas, incluindo culturas agrícolas.</p>
+        <p><h5>Biodiversidade:</h5> Mantêm a diversidade de espécies em ecossistemas naturais.</p>
+        <p><h5>Segurança Alimentar:</h5>Contribuem para a produção de alimentos para humanos e animais.</p>
+        <p><h5>Sustentabilidade:</h5> A meliponicultura é uma atividade sustentável, sem uso de agrotóxicos.</p>
+        <h6>A tecnologia a serviço da conservação:</h6>
+        <p><h5>Monitoramento:</h5>Sensores e IoT para acompanhar a saúde das colmeias.</p>
+        <p><h5>Análise de dados:</h5>Softwares para entender o comportamento das abelhas.</p>
+        <p><h5>Drones:</h5>Imagens aéreas para pesquisa e conservação.</p>
+        <p><h5>Aplicativos:</h5> Ferramenta para meliponicultores e comunidade científica.</p>
+        <ul>
+          <li style="--clr-tag:#5F6F52;" class="branding">#AbelhasJataí</li>
+          <li style="--clr-tag:#A9B388;" class="packaging">#Polinização</li>
+          <li style="--clr-tag:#895D2B;" class="packaging">#Biodiversidade</li>
+          <li style="--clr-tag:#A3966A;" class="packaging">#Sustentabilidade</li>
+          <li style="--clr-tag:#90553C;" class="packaging">#TecnologiaParaoBem</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-inner" style="--clr:  #eee5c4;">
+        <div class="box">
+          <div class="imgBox">
+            <img src="img/jataí-amarela.jpg" alt="Tonic">
+          </div>
+          <div class="icon">
+            <a class="iconBox"> <span class="material-symbols-outlined">
+                2
+              </span></a>
+          </div>
+        </div>
+      </div>
+      <div class="content">
+        <h3></h3>
+        <p></p>
+        <ul>
+          <li style="--clr-tag:#dfc6b5;" class="branding"></li>
+          <li style="--clr-tag:#b3a162;" class="marketing"></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-inner" style="--clr:  #eee5c4;">
+        <div class="box">
+          <div class="imgBox">
+            <img src="img/comeia.jpg" alt="Shower Gel">
+          </div>
+          <div class="icon">
+            <a class="iconBox"> <span class="material-symbols-outlined">
+                3
+              </span></a>
+          </div>
+        </div>
+      </div>
+      <div class="content">
+        <h3>Tipos de autocuidado</h3>
+        <p></p>
+      </div>
+    </div>
+  </div></span>
+  </section>
+ 
+</body>
+</html>

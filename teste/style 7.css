@@ -1,0 +1,139 @@
+/* {
+    box-sizing: border-box;
+}
+  
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background: #B3977D;
+}
+
+.header {
+    text-align: center;
+    text-transform: uppercase;
+    padding: 32px;
+    background-color: #907557;
+    color: #f2dfc3;
+    border-bottom: 4px solid #463618;
+    font-family: Georgia, Times, 'Times New Roman', serif;
+}
+h1{
+    color: #f2dfc3;
+    text-align: center;
+    font-style:italic ;
+    height: 20px;
+}
+hr{
+    background-color: #fde7c7;
+    color: #fde7c7;
+    height: 30px;
+    border: none;
+}
+.botao  {
+    left:50px;
+    margin:15px;
+    padding:0px;
+    list-style-type: none;
+    box-shadow:#14120E 10px;
+    transition: background-color 0.5s ease, color 0.5s ease, transform 0.5s ease;
+            }
+    
+    .botao a, .botao a:visited {  
+    font: bold 12px/24px arial, helvetica, sans-aerif;	
+    padding:0px;
+    text-decoration: none;
+    text-align:center;	
+    color:#14120E;
+    background: #6A5A30 url('botao_link.gif');	
+    width: 200px;  
+    height:24px;	
+    display:block;	
+        }
+    
+    .botao a:hover { 
+    background: #6A5A30 url('botao_hover.gif');
+    color:#463618;
+    transform: scale(1.2)
+                   }*/
+                   * {
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: border-box;
+                  }
+                  
+                  .wrapper,
+                  .content {
+                    position: relative;
+                    width: 100%;
+                    z-index: 1;
+                  }
+                  
+                  .content {
+                    overflow-x: hidden;
+                  }
+                  
+                  .content .section {
+                    width: 100%;
+                    height: 100vh;
+                  }
+                  
+                  .content .section.hero {
+                    background-image: url(https://images.unsplash.com/photo-1589848315097-ba7b903cc1cc?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+                    background-position: center center;
+                    background-repeat: no-repeat;
+                    background-size: cover;
+                  }
+                  
+                  .image-container {
+                    width: 100%;
+                    height: 100vh;
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    z-index: 2;
+                    perspective: 500px;
+                    overflow: hidden;
+                  }
+                  
+                  .image-container img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    object-position: center center;
+                  }
+                  
+/* java scrip 
+console.clear();
+
+gsap.registerPlugin(ScrollTrigger);
+
+window.addEventListener("load", () => {
+  gsap
+    .timeline({
+      scrollTrigger: {
+        trigger: ".wrapper",
+        start: "top top",
+        end: "+=150%",
+        pin: true,
+        scrub: true,
+        markers: true
+      }
+    })
+    .to("img", {
+      scale: 2,
+      z: 350,
+      transformOrigin: "center center",
+      ease: "power1.inOut"
+    })
+    .to(
+      ".section.hero",
+      {
+        scale: 1.1,
+        transformOrigin: "center center",
+        ease: "power1.inOut"
+      },
+      "<"
+    );
+});
+*/
